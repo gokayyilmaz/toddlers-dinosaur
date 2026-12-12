@@ -1,0 +1,120 @@
+.which-game {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+}
+
+.game-top-mascot {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.which-game__stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+}
+
+.which-game__options {
+  width: 100%;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  justify-items: center;
+}
+
+.which-game__card {
+  position: relative;
+  width: 100%;
+  min-height: 126px;
+  max-width: 220px;
+  padding: 10px;
+}
+
+.which-game__card:nth-child(3) {
+  grid-column: 1 / -1;
+  width: calc(50% - 6px);
+}
+
+.which-game__card--win {
+  box-shadow: 0 6px 0 var(--btn-shadow), 0 0 0 8px rgba(255, 209, 102, 0.65);
+}
+
+.which-game__dino-img {
+  width: min(100%, 140px);
+  height: min(100%, 140px);
+  max-height: 22dvh;
+  object-fit: contain;
+}
+
+.which-game__sparkle {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+@media (min-width: 560px) {
+  .which-game__options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .which-game__card {
+    min-height: 170px;
+  }
+
+  .which-game__card:nth-child(3) {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .which-game__dino-img {
+    width: min(100%, 170px);
+    height: min(100%, 170px);
+    max-height: 34dvh;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .game-top-mascot {
+    width: 48px;
+    height: 48px;
+  }
+
+  .which-game__stage {
+    padding: 4px 14px;
+  }
+
+  .which-game__options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 720px;
+  }
+
+  .which-game__card {
+    min-height: 130px;
+    padding: 8px;
+  }
+
+  .which-game__card:nth-child(3) {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .which-game__dino-img {
+    width: min(32dvh, 130px);
+    height: min(32dvh, 130px);
+    max-height: 42dvh;
+  }
+}

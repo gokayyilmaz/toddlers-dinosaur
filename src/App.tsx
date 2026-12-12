@@ -5,6 +5,8 @@ import type { FactKey } from './data/content';
 import { DinoDetailPage } from './pages/DinoDetailPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
+import { WhatEatGame } from './pages/WhatEatGame';
+import { WhichOneGame } from './pages/WhichOneGame';
 import { parseHashRoute, type AppRoute } from './router';
 
 export function App() {
@@ -51,6 +53,12 @@ export function App() {
           onMarkListened={handleMarkListened}
         />
       );
+    }
+    if (route.name === 'whichOne') {
+      return <WhichOneGame />;
+    }
+    if (route.name === 'whatEat') {
+      return <WhatEatGame />;
     }
     return (
       <HomePage
