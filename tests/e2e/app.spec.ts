@@ -242,7 +242,10 @@ test.describe('Dino Dostlar Mobile E2E', () => {
       }, r.hash);
       await expect(page.getByTestId(r.testId)).toBeVisible();
 
-      const results = await new AxeBuilder({ page }).analyze();
+      type AxePage = ConstructorParameters<typeof AxeBuilder>[0]['page'];
+      const results = await new AxeBuilder({
+        page: page as unknown as AxePage,
+      }).analyze();
       const seriousOrCritical = results.violations.filter(
         (v) => v.impact === 'serious' || v.impact === 'critical',
       );
