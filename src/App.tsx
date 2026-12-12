@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { audioManager } from './audio/audioManager';
 import { JungleBackdrop } from './components/JungleBackdrop';
 import type { FactKey } from './data/content';
+import { DinoDetailPage } from './pages/DinoDetailPage';
+import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
 import { parseHashRoute, type AppRoute } from './router';
 
@@ -37,18 +39,32 @@ export function App() {
     });
   }, []);
 
-  // Keep handleMarkListened ready for M4 DetailPage
-  void handleMarkListened;
-  void listenedFacts;
+  const renderScreen = () => {
+    if (route.name === 'gallery') {
+      return <GalleryPage />;
+    }
+    if (route.name === 'detail') {
+      return (
+        <DinoDetailPage
+          dinoId={route.dinoId}
+          listenedKeys={listenedFacts[route.dinoId] ?? []}
+          onMarkListened={handleMarkListened}
+        />
+      );
+    }
+    return (
+      <HomePage
+        isAudioUnlocked={isAudioUnlocked}
+        onUnlock={() => setIsAudioUnlocked(true)}
+      />
+    );
+  };
 
   return (
     <div className="app-shell">
       <JungleBackdrop />
       <main className="app-content" data-route={route.name}>
-        <HomePage
-          isAudioUnlocked={isAudioUnlocked}
-          onUnlock={() => setIsAudioUnlocked(true)}
-        />
+        {renderScreen()}
       </main>
     </div>
   );

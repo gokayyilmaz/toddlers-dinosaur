@@ -1,0 +1,150 @@
+.detail-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+}
+
+.detail-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 10px;
+  padding: 6px 12px 14px;
+}
+
+.detail-stage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 0;
+}
+
+.detail-arrow-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.detail-dino-btn {
+  flex: 1;
+  max-width: 280px;
+  min-width: 150px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 10px;
+  border-radius: 28px;
+  border: 4px solid var(--ink-primary);
+  box-shadow: 0 8px 0 rgba(27, 59, 43, 0.16);
+}
+
+.detail-dino-img {
+  width: min(48vw, 220px);
+  height: min(48vw, 220px);
+  max-height: 36dvh;
+  object-fit: contain;
+}
+
+.detail-dino-name {
+  font-size: clamp(1.2rem, 4.5vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  text-align: center;
+}
+
+.detail-facts-dock {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding-top: 4px;
+}
+
+.detail-fact-icon {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+/* Narrow portrait (e.g., 320px iPhone SE): 3 on row 1, 2 centered on row 2 */
+@media (max-width: 419px) {
+  .detail-body {
+    gap: 8px;
+    padding: 4px 8px 10px;
+  }
+
+  .detail-stage {
+    gap: 6px;
+  }
+
+  .detail-dino-btn {
+    padding: 8px 6px;
+    min-height: 140px;
+  }
+
+  .detail-dino-img {
+    width: min(42vw, 175px);
+    height: min(42vw, 175px);
+    max-height: 31dvh;
+  }
+
+  .detail-facts-dock {
+    flex-wrap: wrap;
+    max-width: 244px;
+    gap: 10px;
+  }
+}
+
+/* Short landscape (e.g., 568x320, 667x375, 844x390) */
+@media (orientation: landscape) and (max-height: 520px) {
+  .detail-body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 4px 14px 10px;
+  }
+
+  .detail-stage {
+    flex: 1.25;
+    gap: 8px;
+  }
+
+  .detail-dino-btn {
+    max-width: 230px;
+    min-height: 140px;
+    padding: 8px 10px;
+    gap: 4px;
+  }
+
+  .detail-dino-img {
+    width: min(36dvh, 150px);
+    height: min(36dvh, 150px);
+    max-height: 44dvh;
+  }
+
+  .detail-dino-name {
+    font-size: clamp(1.05rem, 3.2vw, 1.45rem);
+  }
+
+  .detail-facts-dock {
+    flex: 0.9;
+    flex-wrap: wrap;
+    max-width: 244px;
+    gap: 10px;
+  }
+}
