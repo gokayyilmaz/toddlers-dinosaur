@@ -10,7 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['assets/icons/apple-touch-icon.png'],
+      includeManifestIcons: false,
       manifest: {
         name: 'Dino Dostlar',
         short_name: 'Dino Dostlar',
@@ -42,6 +42,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        inlineWorkboxRuntime: true,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2,mp3,wav}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,
