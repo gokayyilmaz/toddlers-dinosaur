@@ -1,0 +1,42 @@
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px 6px;
+  width: 100%;
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.top-nav__left,
+.top-nav__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 64px;
+}
+
+.top-nav__right {
+  justify-content: flex-end;
+}
+
+.top-nav__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.top-nav__icon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .top-nav {
+    padding: 6px 12px 4px;
+  }
+}
