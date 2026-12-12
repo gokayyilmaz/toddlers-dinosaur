@@ -1,0 +1,782 @@
+{
+  "meta": {
+    "appName": "Dino Dostlar",
+    "lang": "tr",
+    "voice": "tr-TR-EmelNeural",
+    "rate": "-10%",
+    "version": "1.0.0"
+  },
+  "uiAudio": [
+    {
+      "audioId": "dino_greeting",
+      "text": "Merhaba! Ben Dino! Hadi dinozorları tanıyalım!"
+    },
+    {
+      "audioId": "dino_home_prompt",
+      "text": "Nereye gidelim?"
+    },
+    {
+      "audioId": "dino_gallery_prompt",
+      "text": "Bir dinozora dokun!"
+    },
+    {
+      "audioId": "retry_1",
+      "text": "Hmm, bir daha dene!"
+    },
+    {
+      "audioId": "retry_2",
+      "text": "Tekrar bakalım!"
+    },
+    {
+      "audioId": "retry_3",
+      "text": "Hadi bir tane daha seç!"
+    },
+    {
+      "audioId": "celebrate_1",
+      "text": "Harikasın! Çok akıllısın!"
+    },
+    {
+      "audioId": "celebrate_2",
+      "text": "Yaşasın! Hepsini bildin!"
+    },
+    {
+      "audioId": "celebrate_3",
+      "text": "Süpersin! Dinozor dostun seninle gurur duyuyor!"
+    },
+    {
+      "audioId": "food_plant",
+      "text": "Bitki"
+    },
+    {
+      "audioId": "food_meat",
+      "text": "Et"
+    },
+    {
+      "audioId": "food_fish",
+      "text": "Balık"
+    }
+  ],
+  "ariaLabels": {
+    "playStart": "Başla",
+    "home": "Ana sayfa",
+    "backToGallery": "Galeriye dön",
+    "listenPrompt": "Dinle",
+    "repeatQuestion": "Soruyu tekrar dinle",
+    "prevDino": "Önceki dinozor",
+    "nextDino": "Sonraki dinozor",
+    "playAgain": "Tekrar oyna",
+    "dinoMascot": "Maskot Dino",
+    "activityGallery": "Dinozorları tanı",
+    "activityWhichOne": "Hangisi oyunu",
+    "activityWhatEat": "Ne yer oyunu",
+    "factListened": "Dinlendi",
+    "progressEggPending": "Bekleyen yumurta",
+    "progressEggHatched": "Açılmış yumurta",
+    "foods": {
+      "plant": "Bitki",
+      "meat": "Et",
+      "fish": "Balık"
+    }
+  },
+  "factCategories": [
+    {
+      "key": "diet",
+      "iconId": "fact-diet",
+      "ariaLabel": "Ne yer?"
+    },
+    {
+      "key": "size",
+      "iconId": "fact-size",
+      "ariaLabel": "Ne kadar büyük?"
+    },
+    {
+      "key": "feature",
+      "iconId": "fact-feature",
+      "ariaLabel": "Özelliği ne?"
+    },
+    {
+      "key": "movement",
+      "iconId": "fact-movement",
+      "ariaLabel": "Nasıl hareket eder?"
+    },
+    {
+      "key": "funFact",
+      "iconId": "fact-fun",
+      "ariaLabel": "Eğlenceli bilgi"
+    }
+  ],
+  "dinosaurs": [
+    {
+      "id": "t-rex",
+      "displayName": "T-Rex",
+      "ttsName": "Ti Reks",
+      "diet": "meat",
+      "isDinoFriend": false,
+      "cardColor": "#FFE0D6",
+      "borderColor": "#E87A5D",
+      "roarProfile": {
+        "baseFreq": 110,
+        "endFreq": 72,
+        "durationSec": 0.8,
+        "modFreq": 18,
+        "waveType": "sawtooth"
+      },
+      "nameAudioId": "name_t-rex",
+      "nameText": "Ti Reks!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_t-rex_diet",
+          "text": "Ti Reks et yemeyi çok sever."
+        },
+        "size": {
+          "audioId": "fact_t-rex_size",
+          "text": "Büyük bir otobüs kadar uzundur."
+        },
+        "feature": {
+          "audioId": "fact_t-rex_feature",
+          "text": "Kocaman dişleri ve minik kolları vardır."
+        },
+        "movement": {
+          "audioId": "fact_t-rex_movement",
+          "text": "İki güçlü bacağıyla hızlıca koşar."
+        },
+        "funFact": {
+          "audioId": "fact_t-rex_funFact",
+          "text": "Minik kollarıyla burnunu bile kaşıyamazdı!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_t-rex",
+        "text": "Ti Reks hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_t-rex",
+        "text": "Aferin! Bu Ti Reks!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_t-rex",
+        "text": "Ti Reks ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_t-rex",
+        "text": "Aferin! Ti Reks et yer!"
+      }
+    },
+    {
+      "id": "triseratops",
+      "displayName": "Triseratops",
+      "ttsName": "Triseratops",
+      "diet": "plant",
+      "isDinoFriend": false,
+      "cardColor": "#DCF5E3",
+      "borderColor": "#4CAF70",
+      "roarProfile": {
+        "baseFreq": 150,
+        "endFreq": 115,
+        "durationSec": 0.75,
+        "modFreq": 14,
+        "waveType": "triangle"
+      },
+      "nameAudioId": "name_triseratops",
+      "nameText": "Triseratops!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_triseratops_diet",
+          "text": "Triseratops yeşil yaprak ve bitki yer."
+        },
+        "size": {
+          "audioId": "fact_triseratops_size",
+          "text": "Kocaman bir fil kadar ağırdır."
+        },
+        "feature": {
+          "audioId": "fact_triseratops_feature",
+          "text": "Başında üç tane büyük boynuzu vardır."
+        },
+        "movement": {
+          "audioId": "fact_triseratops_movement",
+          "text": "Dört sağlam ayağıyla ağır ağır yürür."
+        },
+        "funFact": {
+          "audioId": "fact_triseratops_funFact",
+          "text": "Başındaki geniş yaka onu şemsiye gibi gölgelerdi!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_triseratops",
+        "text": "Triseratops hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_triseratops",
+        "text": "Aferin! Bu Triseratops!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_triseratops",
+        "text": "Triseratops ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_triseratops",
+        "text": "Aferin! Triseratops bitki yer!"
+      }
+    },
+    {
+      "id": "brakiyozor",
+      "displayName": "Brakiyozor",
+      "ttsName": "Brakiyozor",
+      "diet": "plant",
+      "isDinoFriend": false,
+      "cardColor": "#DDF0FF",
+      "borderColor": "#4B9CD3",
+      "roarProfile": {
+        "baseFreq": 95,
+        "endFreq": 82,
+        "durationSec": 0.85,
+        "modFreq": 8,
+        "waveType": "sine"
+      },
+      "nameAudioId": "name_brakiyozor",
+      "nameText": "Brakiyozor!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_brakiyozor_diet",
+          "text": "Brakiyozor en yüksek ağaç yapraklarını yer."
+        },
+        "size": {
+          "audioId": "fact_brakiyozor_size",
+          "text": "Dört katlı bir bina kadar uzundur!"
+        },
+        "feature": {
+          "audioId": "fact_brakiyozor_feature",
+          "text": "Zürafadan bile çok daha uzun boynu vardır."
+        },
+        "movement": {
+          "audioId": "fact_brakiyozor_movement",
+          "text": "Dört dev bacağıyla yavaşça yürür."
+        },
+        "funFact": {
+          "audioId": "fact_brakiyozor_funFact",
+          "text": "Ön bacakları arka bacaklarından daha uzundu!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_brakiyozor",
+        "text": "Brakiyozor hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_brakiyozor",
+        "text": "Aferin! Bu Brakiyozor!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_brakiyozor",
+        "text": "Brakiyozor ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_brakiyozor",
+        "text": "Aferin! Brakiyozor bitki yer!"
+      }
+    },
+    {
+      "id": "stegozor",
+      "displayName": "Stegozor",
+      "ttsName": "Stegozor",
+      "diet": "plant",
+      "isDinoFriend": false,
+      "cardColor": "#FFF3CC",
+      "borderColor": "#E6A817",
+      "roarProfile": {
+        "baseFreq": 165,
+        "endFreq": 135,
+        "durationSec": 0.7,
+        "modFreq": 12,
+        "waveType": "triangle"
+      },
+      "nameAudioId": "name_stegozor",
+      "nameText": "Stegozor!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_stegozor_diet",
+          "text": "Stegozor alçak otlar ve eğrelti otları yer."
+        },
+        "size": {
+          "audioId": "fact_stegozor_size",
+          "text": "Büyük bir okul servisi kadar uzundur."
+        },
+        "feature": {
+          "audioId": "fact_stegozor_feature",
+          "text": "Sırtında kocaman üçgen plakalar vardır."
+        },
+        "movement": {
+          "audioId": "fact_stegozor_movement",
+          "text": "Dört bacağıyla sakin sakin yürür."
+        },
+        "funFact": {
+          "audioId": "fact_stegozor_funFact",
+          "text": "Kocaman olmasına rağmen beyni bir ceviz kadardı!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_stegozor",
+        "text": "Stegozor hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_stegozor",
+        "text": "Aferin! Bu Stegozor!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_stegozor",
+        "text": "Stegozor ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_stegozor",
+        "text": "Aferin! Stegozor bitki yer!"
+      }
+    },
+    {
+      "id": "ankilozor",
+      "displayName": "Ankilozor",
+      "ttsName": "Ankilozor",
+      "diet": "plant",
+      "isDinoFriend": false,
+      "cardColor": "#EDE4FF",
+      "borderColor": "#8C6BB1",
+      "roarProfile": {
+        "baseFreq": 130,
+        "endFreq": 100,
+        "durationSec": 0.72,
+        "modFreq": 22,
+        "waveType": "triangle"
+      },
+      "nameAudioId": "name_ankilozor",
+      "nameText": "Ankilozor!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_ankilozor_diet",
+          "text": "Ankilozor yerdeki taze otları ve yaprakları yer."
+        },
+        "size": {
+          "audioId": "fact_ankilozor_size",
+          "text": "Büyük bir aile arabası kadar uzundur."
+        },
+        "feature": {
+          "audioId": "fact_ankilozor_feature",
+          "text": "Sırtı kaplumbağa gibi sert kabukludur."
+        },
+        "movement": {
+          "audioId": "fact_ankilozor_movement",
+          "text": "Kısa ve güçlü bacaklarıyla yavaşça yürür."
+        },
+        "funFact": {
+          "audioId": "fact_ankilozor_funFact",
+          "text": "Kuyruğunun ucunda top gibi yuvarlak kemik vardır!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_ankilozor",
+        "text": "Ankilozor hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_ankilozor",
+        "text": "Aferin! Bu Ankilozor!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_ankilozor",
+        "text": "Ankilozor ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_ankilozor",
+        "text": "Aferin! Ankilozor bitki yer!"
+      }
+    },
+    {
+      "id": "velosiraptor",
+      "displayName": "Velosiraptor",
+      "ttsName": "Velosiraptor",
+      "diet": "meat",
+      "isDinoFriend": false,
+      "cardColor": "#FFE8C8",
+      "borderColor": "#EB8C34",
+      "roarProfile": {
+        "baseFreq": 420,
+        "endFreq": 580,
+        "durationSec": 0.65,
+        "modFreq": 28,
+        "waveType": "sine"
+      },
+      "nameAudioId": "name_velosiraptor",
+      "nameText": "Velosiraptor!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_velosiraptor_diet",
+          "text": "Velosiraptor küçük yiyecekler ve et yer."
+        },
+        "size": {
+          "audioId": "fact_velosiraptor_size",
+          "text": "Büyük bir hindi veya köpek kadardır."
+        },
+        "feature": {
+          "audioId": "fact_velosiraptor_feature",
+          "text": "Kuşlar gibi renkli tüyleri vardır."
+        },
+        "movement": {
+          "audioId": "fact_velosiraptor_movement",
+          "text": "İki bacağıyla rüzgar gibi çok hızlı koşar."
+        },
+        "funFact": {
+          "audioId": "fact_velosiraptor_funFact",
+          "text": "Kuşların çok eski, tüylü bir kuzenidir!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_velosiraptor",
+        "text": "Velosiraptor hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_velosiraptor",
+        "text": "Aferin! Bu Velosiraptor!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_velosiraptor",
+        "text": "Velosiraptor ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_velosiraptor",
+        "text": "Aferin! Velosiraptor et yer!"
+      }
+    },
+    {
+      "id": "pteranodon",
+      "displayName": "Pteranodon",
+      "ttsName": "Pteranodon",
+      "diet": "fish",
+      "isDinoFriend": true,
+      "cardColor": "#D6F5F5",
+      "borderColor": "#2BA8A8",
+      "roarProfile": {
+        "baseFreq": 360,
+        "endFreq": 460,
+        "durationSec": 0.68,
+        "modFreq": 16,
+        "waveType": "triangle"
+      },
+      "nameAudioId": "name_pteranodon",
+      "nameText": "Pteranodon!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_pteranodon_diet",
+          "text": "Pteranodon denizden lezzetli balıklar yer."
+        },
+        "size": {
+          "audioId": "fact_pteranodon_size",
+          "text": "Kanatları küçük bir arabadan daha geniştir."
+        },
+        "feature": {
+          "audioId": "fact_pteranodon_feature",
+          "text": "Kocaman kanatları ve uzun bir gagası vardır."
+        },
+        "movement": {
+          "audioId": "fact_pteranodon_movement",
+          "text": "Gökyüzünde kuş gibi süzülerek uçar."
+        },
+        "funFact": {
+          "audioId": "fact_pteranodon_funFact",
+          "text": "O uçan bir sürüngen, dinozorların gökyüzü arkadaşıdır!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_pteranodon",
+        "text": "Pteranodon hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_pteranodon",
+        "text": "Aferin! Bu Pteranodon!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_pteranodon",
+        "text": "Pteranodon ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_pteranodon",
+        "text": "Aferin! Pteranodon balık yer!"
+      }
+    },
+    {
+      "id": "spinozor",
+      "displayName": "Spinozor",
+      "ttsName": "Spinozor",
+      "diet": "fish",
+      "isDinoFriend": false,
+      "cardColor": "#FFDCE8",
+      "borderColor": "#D95B8A",
+      "roarProfile": {
+        "baseFreq": 120,
+        "endFreq": 88,
+        "durationSec": 0.78,
+        "modFreq": 15,
+        "waveType": "sawtooth"
+      },
+      "nameAudioId": "name_spinozor",
+      "nameText": "Spinozor!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_spinozor_diet",
+          "text": "Spinozor nehirlerden kocaman balıklar yer."
+        },
+        "size": {
+          "audioId": "fact_spinozor_size",
+          "text": "İki otobüs yan yana kadar çok uzundur!"
+        },
+        "feature": {
+          "audioId": "fact_spinozor_feature",
+          "text": "Sırtında yelken gibi büyük bir çıkıntı vardır."
+        },
+        "movement": {
+          "audioId": "fact_spinozor_movement",
+          "text": "Hem karada yürür hem suda çok iyi yüzer."
+        },
+        "funFact": {
+          "audioId": "fact_spinozor_funFact",
+          "text": "Ağzı tıpkı bir timsahın ağzına benzer!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_spinozor",
+        "text": "Spinozor hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_spinozor",
+        "text": "Aferin! Bu Spinozor!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_spinozor",
+        "text": "Spinozor ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_spinozor",
+        "text": "Aferin! Spinozor balık yer!"
+      }
+    },
+    {
+      "id": "parasorolofus",
+      "displayName": "Parasorolofus",
+      "ttsName": "Parasorolofus",
+      "diet": "plant",
+      "isDinoFriend": false,
+      "cardColor": "#E4F7D2",
+      "borderColor": "#6BB33B",
+      "roarProfile": {
+        "baseFreq": 240,
+        "endFreq": 310,
+        "durationSec": 0.8,
+        "modFreq": 6,
+        "waveType": "triangle"
+      },
+      "nameAudioId": "name_parasorolofus",
+      "nameText": "Parasorolofus!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_parasorolofus_diet",
+          "text": "Parasorolofus taze yapraklar ve bitkiler yer."
+        },
+        "size": {
+          "audioId": "fact_parasorolofus_size",
+          "text": "Uzun bir otobüs kadar büyüktür."
+        },
+        "feature": {
+          "audioId": "fact_parasorolofus_feature",
+          "text": "Başının arkasında uzun bir boru gibi ibik vardır."
+        },
+        "movement": {
+          "audioId": "fact_parasorolofus_movement",
+          "text": "Bazen iki, bazen dört ayağıyla yürür."
+        },
+        "funFact": {
+          "audioId": "fact_parasorolofus_funFact",
+          "text": "Başındaki ibikten trompet gibi müzikli ses çıkarırdı!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_parasorolofus",
+        "text": "Parasorolofus hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_parasorolofus",
+        "text": "Aferin! Bu Parasorolofus!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_parasorolofus",
+        "text": "Parasorolofus ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_parasorolofus",
+        "text": "Aferin! Parasorolofus bitki yer!"
+      }
+    },
+    {
+      "id": "diplodokus",
+      "displayName": "Diplodokus",
+      "ttsName": "Diplodokus",
+      "diet": "plant",
+      "isDinoFriend": false,
+      "cardColor": "#E0E8FF",
+      "borderColor": "#5A78D6",
+      "roarProfile": {
+        "baseFreq": 85,
+        "endFreq": 75,
+        "durationSec": 0.85,
+        "modFreq": 7,
+        "waveType": "sine"
+      },
+      "nameAudioId": "name_diplodokus",
+      "nameText": "Diplodokus!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_diplodokus_diet",
+          "text": "Diplodokus ağaç dallarından yumuşak yapraklar yer."
+        },
+        "size": {
+          "audioId": "fact_diplodokus_size",
+          "text": "Üç otobüs arka arkaya kadar çok uzundur!"
+        },
+        "feature": {
+          "audioId": "fact_diplodokus_feature",
+          "text": "Hem boynu hem kuyruğu inanılmaz uzundur."
+        },
+        "movement": {
+          "audioId": "fact_diplodokus_movement",
+          "text": "Dört kalın bacağıyla ağır ağır yürür."
+        },
+        "funFact": {
+          "audioId": "fact_diplodokus_funFact",
+          "text": "Upuzun kuyruğunu denge kurmak için sallardı!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_diplodokus",
+        "text": "Diplodokus hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_diplodokus",
+        "text": "Aferin! Bu Diplodokus!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_diplodokus",
+        "text": "Diplodokus ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_diplodokus",
+        "text": "Aferin! Diplodokus bitki yer!"
+      }
+    },
+    {
+      "id": "pakisefalozor",
+      "displayName": "Pakisefalozor",
+      "ttsName": "Pakisefalozor",
+      "diet": "plant",
+      "isDinoFriend": false,
+      "cardColor": "#FBE5D6",
+      "borderColor": "#C97A4B",
+      "roarProfile": {
+        "baseFreq": 210,
+        "endFreq": 175,
+        "durationSec": 0.65,
+        "modFreq": 20,
+        "waveType": "triangle"
+      },
+      "nameAudioId": "name_pakisefalozor",
+      "nameText": "Pakisefalozor!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_pakisefalozor_diet",
+          "text": "Pakisefalozor yaprak, meyve ve tohum yer."
+        },
+        "size": {
+          "audioId": "fact_pakisefalozor_size",
+          "text": "Büyük bir araba kadar uzundur."
+        },
+        "feature": {
+          "audioId": "fact_pakisefalozor_feature",
+          "text": "Başının üstünde kask gibi kalın bir kubbe vardır."
+        },
+        "movement": {
+          "audioId": "fact_pakisefalozor_movement",
+          "text": "İki bacağıyla hızlıca yürür ve koşar."
+        },
+        "funFact": {
+          "audioId": "fact_pakisefalozor_funFact",
+          "text": "Adı kalın kafalı kertenkele anlamına gelir!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_pakisefalozor",
+        "text": "Pakisefalozor hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_pakisefalozor",
+        "text": "Aferin! Bu Pakisefalozor!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_pakisefalozor",
+        "text": "Pakisefalozor ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_pakisefalozor",
+        "text": "Aferin! Pakisefalozor bitki yer!"
+      }
+    },
+    {
+      "id": "mozasor",
+      "displayName": "Mozasor",
+      "ttsName": "Mozasor",
+      "diet": "fish",
+      "isDinoFriend": true,
+      "cardColor": "#CFEAFF",
+      "borderColor": "#2979B5",
+      "roarProfile": {
+        "baseFreq": 105,
+        "endFreq": 140,
+        "durationSec": 0.78,
+        "modFreq": 10,
+        "waveType": "sine"
+      },
+      "nameAudioId": "name_mozasor",
+      "nameText": "Mozasor!",
+      "facts": {
+        "diet": {
+          "audioId": "fact_mozasor_diet",
+          "text": "Mozasor denizlerdeki balıkları yer."
+        },
+        "size": {
+          "audioId": "fact_mozasor_size",
+          "text": "Kocaman bir okul otobüsü kadar uzundur!"
+        },
+        "feature": {
+          "audioId": "fact_mozasor_feature",
+          "text": "Dört büyük yüzgeci ve güçlü bir kuyruğu vardır."
+        },
+        "movement": {
+          "audioId": "fact_mozasor_movement",
+          "text": "Yunus gibi denizde çok hızlı yüzer."
+        },
+        "funFact": {
+          "audioId": "fact_mozasor_funFact",
+          "text": "O bir deniz sürüngeni, dinozorların okyanus arkadaşıdır!"
+        }
+      },
+      "whichOneQuestion": {
+        "audioId": "q_hangisi_mozasor",
+        "text": "Mozasor hangisi?"
+      },
+      "whichOneCorrect": {
+        "audioId": "ok_hangisi_mozasor",
+        "text": "Aferin! Bu Mozasor!"
+      },
+      "whatEatQuestion": {
+        "audioId": "q_neyer_mozasor",
+        "text": "Mozasor ne yer?"
+      },
+      "whatEatCorrect": {
+        "audioId": "ok_neyer_mozasor",
+        "text": "Aferin! Mozasor balık yer!"
+      }
+    }
+  ]
+}

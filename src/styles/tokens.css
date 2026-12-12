@@ -1,0 +1,21 @@
+:root {
+  --bg-sky: #e8f7fa;
+  --bg-meadow: #ddf3e4;
+  --surface-card: #fffdf5;
+  --ink-primary: #1b3b2b;
+
+  --accent-green: #2e8b57;
+  --accent-green-shadow: #1e603b;
+  --accent-yellow: #ffd166;
+  --accent-yellow-shadow: #d99b26;
+  --accent-orange: #f4845f;
+  --accent-orange-shadow: #c85a38;
+  --accent-blue: #4b9cd3;
+  --accent-blue-shadow: #2e6f9e;
+
+  --font-display: 'Baloo 2', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-toy: 24px;
+  --radius-pill: 999px;
+  --border-chunky: 4px;
+}
