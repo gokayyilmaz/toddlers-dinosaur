@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DINOSAURS } from '../../src/data/content';
 import {
-  MEMORY_GRID_SIZES,
+  MEMORY_MODES,
   generateMemoryBoard,
   generateWhatEatRounds,
   generateWhichOneRounds,
@@ -49,39 +49,26 @@ describe('gameLogic', () => {
     }
   });
 
-  it('generateMemoryBoard builds valid pairs, shuffled bonus card on odd grids, and accurate dino pairing across 2x2..5x5', () => {
-    const bonusPositionsBySize = new Map<number, Set<number>>();
-
-    for (const size of MEMORY_GRID_SIZES) {
-      const totalCells = size * size;
-      const expectedPairs = getMemoryPairCount(size);
-      const isOdd = totalCells % 2 === 1;
-      const bonusPositions = new Set<number>();
+  it('generateMemoryBoard builds exact even pairs across 2x2, 3x2, 4x3, and 5x4 modes', () => {
+    for (const mode of MEMORY_MODES) {
+      const totalCells = mode.cols * mode.rows;
+      const expectedPairs = getMemoryPairCount(mode);
+      expect(totalCells % 2).toBe(0);
 
       for (let seed = 1; seed <= 25; seed += 1) {
-        const board = generateMemoryBoard(size, DINOSAURS, createSeededRng(seed));
+        const board = generateMemoryBoard(mode, DINOSAURS, createSeededRng(seed));
         expect(board).toHaveLength(totalCells);
 
         const uids = new Set(board.map((card) => card.uid));
         expect(uids.size).toBe(totalCells);
 
-        const bonusCards = board.filter((card) => card.kind === 'bonus');
-        if (isOdd) {
-          expect(bonusCards).toHaveLength(1);
-          bonusPositions.add(board.findIndex((card) => card.kind === 'bonus'));
-        } else {
-          expect(bonusCards).toHaveLength(0);
-        }
-
         const pairMembers = new Map<string, string[]>();
         for (const card of board) {
-          if (card.kind === 'dino') {
-            expect(card.dino).toBeDefined();
-            expect(card.pairKey).toBe(card.dino!.id);
-            const list = pairMembers.get(card.pairKey) ?? [];
-            list.push(card.dino!.id);
-            pairMembers.set(card.pairKey, list);
-          }
+          expect(card.dino).toBeDefined();
+          expect(card.pairKey).toBe(card.dino.id);
+          const list = pairMembers.get(card.pairKey) ?? [];
+          list.push(card.dino.id);
+          pairMembers.set(card.pairKey, list);
         }
 
         expect(pairMembers.size).toBe(expectedPairs);
@@ -91,14 +78,6 @@ describe('gameLogic', () => {
           expect(members[1]).toBe(key);
         }
       }
-
-      if (isOdd) {
-        bonusPositionsBySize.set(size, bonusPositions);
-        expect(bonusPositions.size).toBeGreaterThan(1);
-      }
     }
-
-    expect(bonusPositionsBySize.has(3)).toBe(true);
-    expect(bonusPositionsBySize.has(5)).toBe(true);
   });
 });

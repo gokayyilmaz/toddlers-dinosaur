@@ -9,11 +9,12 @@ import {
 import { audioManager } from '../audio/audioManager';
 import { sfx } from '../audio/sfx';
 import {
-  MEMORY_GRID_SIZES,
+  MEMORY_MODES,
   generateMemoryBoard,
   getMemoryPairCount,
   type MemoryCard,
-  type MemoryGridSize,
+  type MemoryMode,
+  type MemoryModeId,
 } from '../games/gameLogic';
 import { navigateTo } from '../router';
 import { CelebrationView } from '../components/CelebrationView';
@@ -22,23 +23,23 @@ import { EggProgress } from '../components/EggProgress';
 import { TopNav } from '../components/TopNav';
 import './MemoryGame.css';
 
-const SIZE_VARIANTS: Record<MemoryGridSize, 'green' | 'yellow' | 'orange' | 'blue'> = {
-  2: 'green',
-  3: 'yellow',
-  4: 'orange',
-  5: 'blue',
+const MODE_VARIANTS: Record<MemoryModeId, 'green' | 'yellow' | 'orange' | 'blue'> = {
+  '2x2': 'green',
+  '3x2': 'yellow',
+  '4x3': 'orange',
+  '5x4': 'blue',
 };
 
 const MISMATCH_DELAY_MS = 900;
 const COMPLETE_DELAY_MS = 650;
 
-function GridPreview({ size }: { size: MemoryGridSize }) {
-  const total = size * size;
+function GridPreview({ cols, rows }: { cols: number; rows: number }) {
+  const total = cols * rows;
 
   return (
     <span
       className="memory-size-preview"
-      style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}
+      style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}
       aria-hidden="true"
     >
       {Array.from({ length: total }, (_, idx) => (
@@ -49,13 +50,11 @@ function GridPreview({ size }: { size: MemoryGridSize }) {
 }
 
 export function MemoryGame() {
-  const [gridSize, setGridSize] = useState<MemoryGridSize | null>(null);
+  const [selectedMode, setSelectedMode] = useState<MemoryMode | null>(null);
   const [cards, setCards] = useState<MemoryCard[]>([]);
   const [flippedUids, setFlippedUids] = useState<string[]>([]);
   const [matchedKeys, setMatchedKeys] = useState<string[]>([]);
   const [mismatchUids, setMismatchUids] = useState<string[]>([]);
-  const [bonusRevealed, setBonusRevealed] = useState(false);
-  const [bonusBouncing, setBonusBouncing] = useState(false);
   const [justMatched, setJustMatched] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
@@ -86,15 +85,13 @@ export function MemoryGame() {
   }, []);
 
   const startBoard = useCallback(
-    (size: MemoryGridSize) => {
+    (mode: MemoryMode) => {
       clearTimers();
-      setGridSize(size);
-      setCards(generateMemoryBoard(size));
+      setSelectedMode(mode);
+      setCards(generateMemoryBoard(mode));
       setFlippedUids([]);
       setMatchedKeys([]);
       setMismatchUids([]);
-      setBonusRevealed(false);
-      setBonusBouncing(false);
       setJustMatched(false);
       setIsChecking(false);
       setIsCompleted(false);
@@ -102,58 +99,36 @@ export function MemoryGame() {
     [clearTimers],
   );
 
-  const handleSelectSize = (size: MemoryGridSize) => {
+  const handleSelectMode = (mode: MemoryMode) => {
     sfx.playPop();
-    startBoard(size);
+    startBoard(mode);
   };
 
-  const handleBackToSizes = () => {
+  const handleBackToModes = () => {
     clearTimers();
     audioManager.stop();
     sfx.playPop();
-    setGridSize(null);
+    setSelectedMode(null);
     setCards([]);
     setFlippedUids([]);
     setMatchedKeys([]);
     setMismatchUids([]);
-    setBonusRevealed(false);
     setIsChecking(false);
     setIsCompleted(false);
   };
 
   const handleRestart = () => {
-    if (!gridSize) return;
+    if (!selectedMode) return;
     sfx.playPop();
-    startBoard(gridSize);
-  };
-
-  const handleBonusTap = () => {
-    if (isChecking || isCompleted) return;
-    if (!bonusRevealed) {
-      setBonusRevealed(true);
-      sfx.playDing();
-      setJustMatched(true);
-      schedule(() => setJustMatched(false), 750);
-      return;
-    }
-    sfx.playPop();
-    setBonusBouncing(false);
-    window.requestAnimationFrame(() => {
-      if (mountedRef.current) setBonusBouncing(true);
-    });
+    startBoard(selectedMode);
   };
 
   const totalPairs = useMemo(
-    () => (gridSize ? getMemoryPairCount(gridSize) : 0),
-    [gridSize],
+    () => (selectedMode ? getMemoryPairCount(selectedMode) : 0),
+    [selectedMode],
   );
 
   const handleCardTap = (card: MemoryCard) => {
-    if (card.kind === 'bonus') {
-      handleBonusTap();
-      return;
-    }
-
     if (
       isChecking ||
       isCompleted ||
@@ -164,9 +139,7 @@ export function MemoryGame() {
     }
 
     sfx.playPop();
-    if (card.dino) {
-      void audioManager.playClip(card.dino.nameAudioId, card.dino.nameText);
-    }
+    void audioManager.playClip(card.dino.nameAudioId, card.dino.nameText);
 
     const nextFlipped = [...flippedUids, card.uid];
     setFlippedUids(nextFlipped);
@@ -192,9 +165,6 @@ export function MemoryGame() {
       schedule(() => setJustMatched(false), 750);
 
       if (nextMatched.length >= totalPairs) {
-        if (cards.some((c) => c.kind === 'bonus')) {
-          setBonusRevealed(true);
-        }
         schedule(() => setIsCompleted(true), COMPLETE_DELAY_MS);
       }
       return;
@@ -213,8 +183,8 @@ export function MemoryGame() {
     return (
       <CelebrationView
         onPlayAgain={() => {
-          if (gridSize) {
-            startBoard(gridSize);
+          if (selectedMode) {
+            startBoard(selectedMode);
           } else {
             setIsCompleted(false);
           }
@@ -224,7 +194,7 @@ export function MemoryGame() {
     );
   }
 
-  if (!gridSize) {
+  if (!selectedMode) {
     return (
       <section className="memory-picker" data-testid="memory-size-picker">
         <TopNav
@@ -243,19 +213,19 @@ export function MemoryGame() {
             role="group"
             aria-label={MEMORY_LABELS.selectSize}
           >
-            {MEMORY_GRID_SIZES.map((size) => (
+            {MEMORY_MODES.map((mode) => (
               <ChunkyButton
-                key={size}
-                variant={SIZE_VARIANTS[size]}
+                key={mode.id}
+                variant={MODE_VARIANTS[mode.id]}
                 size="card"
                 className="memory-picker__card"
-                aria-label={MEMORY_LABELS.sizeOption(size)}
-                data-size={size}
-                onClick={() => handleSelectSize(size)}
+                aria-label={MEMORY_LABELS.sizeOption(mode.cols, mode.rows)}
+                data-mode={mode.id}
+                onClick={() => handleSelectMode(mode)}
               >
-                <GridPreview size={size} />
+                <GridPreview cols={mode.cols} rows={mode.rows} />
                 <span className="memory-picker__label" aria-hidden="true">
-                  {size}×{size}
+                  {mode.cols}×{mode.rows}
                 </span>
               </ChunkyButton>
             ))}
@@ -269,7 +239,7 @@ export function MemoryGame() {
     <section
       className="memory-game"
       data-testid="memory-game"
-      data-grid-size={gridSize}
+      data-grid-mode={selectedMode.id}
     >
       <TopNav
         centerSlot={
@@ -287,9 +257,9 @@ export function MemoryGame() {
               shape="circle"
               className="memory-game__nav-btn"
               aria-label={MEMORY_LABELS.changeSize}
-              onClick={handleBackToSizes}
+              onClick={handleBackToModes}
             >
-              <GridPreview size={2} />
+              <GridPreview cols={2} rows={2} />
             </ChunkyButton>
             <ChunkyButton
               variant="blue"
@@ -311,72 +281,16 @@ export function MemoryGame() {
 
       <div className="memory-game__stage">
         <div
-          className={`memory-board memory-board--${gridSize}`}
+          className={`memory-board memory-board--${selectedMode.id}`}
           role="group"
-          aria-label={MEMORY_LABELS.boardLabel(gridSize)}
+          aria-label={MEMORY_LABELS.boardLabel(selectedMode.cols, selectedMode.rows)}
           data-testid="memory-board"
         >
           {cards.map((card) => {
-            if (card.kind === 'bonus') {
-              return (
-                <button
-                  key={card.uid}
-                  type="button"
-                  className={[
-                    'memory-card',
-                    'memory-card--bonus',
-                    bonusRevealed ? 'is-flipped is-matched' : '',
-                    bonusBouncing ? 'anim-bounce' : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
-                  aria-label={
-                    bonusRevealed
-                      ? MEMORY_LABELS.bonusCard
-                      : MEMORY_LABELS.cardHidden
-                  }
-                  aria-pressed={bonusRevealed}
-                  data-card-kind="bonus"
-                  data-flipped={bonusRevealed ? 'true' : 'false'}
-                  data-matched={bonusRevealed ? 'true' : 'false'}
-                  onClick={() => handleCardTap(card)}
-                  onAnimationEnd={() => setBonusBouncing(false)}
-                >
-                  <span className="memory-card__inner">
-                    <span
-                      className="memory-card__face memory-card__back"
-                      aria-hidden="true"
-                    >
-                      <img
-                        className="memory-card__egg"
-                        src={getIconUrl('egg')}
-                        alt=""
-                      />
-                    </span>
-                    <span
-                      className="memory-card__face memory-card__front memory-card__bonus-face"
-                      aria-hidden="true"
-                    >
-                      <img
-                        className="memory-card__bonus-img"
-                        src={getMascotImageUrl('dino-happy')}
-                        alt=""
-                      />
-                      <img
-                        className="memory-card__bonus-sparkle"
-                        src={getIconUrl('sparkles')}
-                        alt=""
-                      />
-                    </span>
-                  </span>
-                </button>
-              );
-            }
-
             const isMatched = matchedKeys.includes(card.pairKey);
             const isFlipped = isMatched || flippedUids.includes(card.uid);
             const isMismatch = mismatchUids.includes(card.uid);
-            const dino = card.dino!;
+            const { dino } = card;
             const cardLabel = isMatched
               ? MEMORY_LABELS.cardMatched(dino.displayName)
               : isFlipped
@@ -397,14 +311,16 @@ export function MemoryGame() {
                   .join(' ')}
                 aria-label={cardLabel}
                 aria-pressed={isFlipped}
-                data-card-kind="dino"
                 data-pair-key={card.pairKey}
                 data-flipped={isFlipped ? 'true' : 'false'}
                 data-matched={isMatched ? 'true' : 'false'}
                 onClick={() => handleCardTap(card)}
               >
                 <span className="memory-card__inner">
-                  <span className="memory-card__face memory-card__back" aria-hidden="true">
+                  <span
+                    className="memory-card__face memory-card__back"
+                    aria-hidden="true"
+                  >
                     <img
                       className="memory-card__egg"
                       src={getIconUrl('egg')}
@@ -438,7 +354,7 @@ export function MemoryGame() {
       </div>
 
       <div
-        className={`memory-game__progress ${totalPairs > 6 ? 'memory-game__progress--compact' : ''}`}
+        className={`memory-game__progress ${totalPairs > 5 ? 'memory-game__progress--compact' : ''}`}
       >
         <EggProgress total={totalPairs} completed={matchedKeys.length} />
       </div>

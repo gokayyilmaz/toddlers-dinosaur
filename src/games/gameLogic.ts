@@ -77,54 +77,51 @@ export function generateWhatEatRounds(
   return shuffleArray(picked, rng);
 }
 
-export type MemoryGridSize = 2 | 3 | 4 | 5;
+export type MemoryModeId = '2x2' | '3x2' | '4x3' | '5x4';
 
-export const MEMORY_GRID_SIZES: readonly MemoryGridSize[] = [2, 3, 4, 5];
+export interface MemoryMode {
+  id: MemoryModeId;
+  cols: number;
+  rows: number;
+}
+
+export const MEMORY_MODES: readonly MemoryMode[] = [
+  { id: '2x2', cols: 2, rows: 2 },
+  { id: '3x2', cols: 3, rows: 2 },
+  { id: '4x3', cols: 4, rows: 3 },
+  { id: '5x4', cols: 5, rows: 4 },
+];
 
 export interface MemoryCard {
   uid: string;
-  kind: 'dino' | 'bonus';
   pairKey: string;
-  dino?: Dinosaur;
+  dino: Dinosaur;
 }
 
-export function getMemoryPairCount(size: MemoryGridSize): number {
-  return Math.floor((size * size) / 2);
+export function getMemoryPairCount(mode: MemoryMode): number {
+  return (mode.cols * mode.rows) / 2;
 }
 
 export function generateMemoryBoard(
-  size: MemoryGridSize,
+  mode: MemoryMode,
   dinosaurs: readonly Dinosaur[] = DINOSAURS,
   rng: () => number = Math.random,
 ): MemoryCard[] {
-  const totalCells = size * size;
-  const pairCount = getMemoryPairCount(size);
+  const pairCount = getMemoryPairCount(mode);
   const selected = shuffleArray(dinosaurs, rng).slice(0, pairCount);
 
   const pairs: MemoryCard[] = selected.flatMap((dino) => [
     {
       uid: `${dino.id}-a`,
-      kind: 'dino',
       pairKey: dino.id,
       dino,
     },
     {
       uid: `${dino.id}-b`,
-      kind: 'dino',
       pairKey: dino.id,
       dino,
     },
   ]);
 
-  const board: MemoryCard[] = [...pairs];
-
-  if (totalCells % 2 === 1) {
-    board.push({
-      uid: 'bonus-card',
-      kind: 'bonus',
-      pairKey: 'bonus',
-    });
-  }
-
-  return shuffleArray(board, rng);
+  return shuffleArray(pairs, rng);
 }
