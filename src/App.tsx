@@ -5,6 +5,7 @@ import type { FactKey } from './data/content';
 import { DinoDetailPage } from './pages/DinoDetailPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
+import { MemoryGame } from './pages/MemoryGame';
 import { WhatEatGame } from './pages/WhatEatGame';
 import { WhichOneGame } from './pages/WhichOneGame';
 import { parseHashRoute, type AppRoute } from './router';
@@ -59,6 +60,9 @@ export function App() {
     }
     if (route.name === 'whatEat') {
       return <WhatEatGame />;
+    }
+    if (route.name === 'memory') {
+      return <MemoryGame />;
     }
     return (
       <HomePage

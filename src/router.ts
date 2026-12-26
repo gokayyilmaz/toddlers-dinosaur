@@ -3,7 +3,8 @@ export type AppRoute =
   | { name: 'gallery' }
   | { name: 'detail'; dinoId: string }
   | { name: 'whichOne' }
-  | { name: 'whatEat' };
+  | { name: 'whatEat' }
+  | { name: 'memory' };
 
 export function parseHashRoute(hash: string): AppRoute {
   const clean = hash.replace(/^#/, '') || '/';
@@ -18,6 +19,9 @@ export function parseHashRoute(hash: string): AppRoute {
   }
   if (clean === '/oyun/ne-yer') {
     return { name: 'whatEat' };
+  }
+  if (clean === '/oyun/hafiza') {
+    return { name: 'memory' };
   }
   if (clean.startsWith('/dino/')) {
     const dinoId = decodeURIComponent(clean.slice('/dino/'.length));

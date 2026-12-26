@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ARIA_LABELS,
+  MEMORY_LABELS,
   UI_AUDIO_BY_ID,
   getIconUrl,
   getMascotImageUrl,
@@ -154,6 +155,31 @@ export function HomePage({ isAudioUnlocked, onUnlock }: HomePageProps) {
             src={getIconUrl('food-fish')}
             alt=""
           />
+        </ChunkyButton>
+
+        <ChunkyButton
+          variant="blue"
+          size="card"
+          className="home-hub__card home-hub__card--memory"
+          aria-label={MEMORY_LABELS.activityMemory}
+          onClick={() => handleNavigate('/oyun/hafiza')}
+        >
+          <span className="home-hub__memory-pair" aria-hidden="true">
+            <span className="home-hub__memory-tile home-hub__memory-tile--left">
+              <img
+                className="home-hub__icon-xs"
+                src={getIconUrl('egg')}
+                alt=""
+              />
+            </span>
+            <span className="home-hub__memory-tile home-hub__memory-tile--right">
+              <img
+                className="home-hub__icon-xs"
+                src={getIconUrl('egg-hatched')}
+                alt=""
+              />
+            </span>
+          </span>
         </ChunkyButton>
       </div>
     </section>

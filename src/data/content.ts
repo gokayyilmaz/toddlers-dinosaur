@@ -112,6 +112,17 @@ export const UI_AUDIO_BY_ID: ReadonlyMap<string, AudioClip> = new Map(
 
 export const ARIA_LABELS: AriaLabels = rawContent.ariaLabels as AriaLabels;
 
+export const MEMORY_LABELS = {
+  activityMemory: 'Hafıza Oyunu',
+  selectSize: 'Hafıza oyunu boyutu seç',
+  sizeOption: (size: 2 | 3 | 4 | 5) => `${size} çarpı ${size} kart`,
+  changeSize: 'Oyun boyutunu değiştir',
+  cardHidden: 'Kapalı kart',
+  cardMatched: (dinoName: string) => `${dinoName}, eşleşti`,
+  bonusCard: 'Dino sürpriz kartı',
+  boardLabel: (size: 2 | 3 | 4 | 5) => `${size}x${size} hafıza kartları`,
+} as const;
+
 export const FOOD_OPTIONS: readonly FoodOption[] = [
   {
     diet: 'plant',

@@ -85,25 +85,62 @@
 }
 
 .home-hub__card--gallery {
-  grid-column: 1 / -1;
-  min-height: 116px;
+  min-height: 108px;
+}
+
+.home-hub__memory-pair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 82px;
+  height: 58px;
+}
+
+.home-hub__memory-tile {
+  position: absolute;
+  width: 44px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--surface-card);
+  border: 3px solid #2e6f9e;
+  box-shadow: 0 3px 0 #2e6f9e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-hub__memory-tile--left {
+  left: 2px;
+  transform: rotate(-10deg);
+}
+
+.home-hub__memory-tile--right {
+  right: 2px;
+  transform: rotate(10deg);
 }
 
 .home-hub__icon-lg {
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
 }
 
 .home-hub__icon-md {
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
 }
 
 .home-hub__icon-sm {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.home-hub__icon-xs {
+  width: 28px;
+  height: 28px;
   object-fit: contain;
 }
 

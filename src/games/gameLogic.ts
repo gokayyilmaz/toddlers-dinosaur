@@ -76,3 +76,56 @@ export function generateWhatEatRounds(
 
   return shuffleArray(picked, rng);
 }
+
+export type MemoryGridSize = 2 | 3 | 4 | 5;
+
+export const MEMORY_GRID_SIZES: readonly MemoryGridSize[] = [2, 3, 4, 5];
+
+export interface MemoryCard {
+  uid: string;
+  kind: 'dino' | 'bonus';
+  pairKey: string;
+  dino?: Dinosaur;
+}
+
+export function getMemoryPairCount(size: MemoryGridSize): number {
+  return Math.floor((size * size) / 2);
+}
+
+export function generateMemoryBoard(
+  size: MemoryGridSize,
+  dinosaurs: readonly Dinosaur[] = DINOSAURS,
+  rng: () => number = Math.random,
+): MemoryCard[] {
+  const totalCells = size * size;
+  const pairCount = getMemoryPairCount(size);
+  const selected = shuffleArray(dinosaurs, rng).slice(0, pairCount);
+
+  const pairs: MemoryCard[] = selected.flatMap((dino) => [
+    {
+      uid: `${dino.id}-a`,
+      kind: 'dino',
+      pairKey: dino.id,
+      dino,
+    },
+    {
+      uid: `${dino.id}-b`,
+      kind: 'dino',
+      pairKey: dino.id,
+      dino,
+    },
+  ]);
+
+  const shuffledPairs = shuffleArray(pairs, rng);
+
+  if (totalCells % 2 === 1) {
+    const centerIndex = Math.floor(totalCells / 2);
+    shuffledPairs.splice(centerIndex, 0, {
+      uid: 'bonus-center',
+      kind: 'bonus',
+      pairKey: 'bonus',
+    });
+  }
+
+  return shuffledPairs;
+}
