@@ -34,7 +34,6 @@ const COMPLETE_DELAY_MS = 650;
 
 function GridPreview({ size }: { size: MemoryGridSize }) {
   const total = size * size;
-  const center = total % 2 === 1 ? Math.floor(total / 2) : -1;
 
   return (
     <span
@@ -43,10 +42,7 @@ function GridPreview({ size }: { size: MemoryGridSize }) {
       aria-hidden="true"
     >
       {Array.from({ length: total }, (_, idx) => (
-        <span
-          key={idx}
-          className={`memory-size-preview__dot ${idx === center ? 'memory-size-preview__dot--bonus' : ''}`}
-        />
+        <span key={idx} className="memory-size-preview__dot" />
       ))}
     </span>
   );
@@ -58,6 +54,7 @@ export function MemoryGame() {
   const [flippedUids, setFlippedUids] = useState<string[]>([]);
   const [matchedKeys, setMatchedKeys] = useState<string[]>([]);
   const [mismatchUids, setMismatchUids] = useState<string[]>([]);
+  const [bonusRevealed, setBonusRevealed] = useState(false);
   const [bonusBouncing, setBonusBouncing] = useState(false);
   const [justMatched, setJustMatched] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
@@ -96,6 +93,7 @@ export function MemoryGame() {
       setFlippedUids([]);
       setMatchedKeys([]);
       setMismatchUids([]);
+      setBonusRevealed(false);
       setBonusBouncing(false);
       setJustMatched(false);
       setIsChecking(false);
@@ -118,6 +116,7 @@ export function MemoryGame() {
     setFlippedUids([]);
     setMatchedKeys([]);
     setMismatchUids([]);
+    setBonusRevealed(false);
     setIsChecking(false);
     setIsCompleted(false);
   };
@@ -129,6 +128,14 @@ export function MemoryGame() {
   };
 
   const handleBonusTap = () => {
+    if (isChecking || isCompleted) return;
+    if (!bonusRevealed) {
+      setBonusRevealed(true);
+      sfx.playDing();
+      setJustMatched(true);
+      schedule(() => setJustMatched(false), 750);
+      return;
+    }
     sfx.playPop();
     setBonusBouncing(false);
     window.requestAnimationFrame(() => {
@@ -185,6 +192,9 @@ export function MemoryGame() {
       schedule(() => setJustMatched(false), 750);
 
       if (nextMatched.length >= totalPairs) {
+        if (cards.some((c) => c.kind === 'bonus')) {
+          setBonusRevealed(true);
+        }
         schedule(() => setIsCompleted(true), COMPLETE_DELAY_MS);
       }
       return;
@@ -312,23 +322,52 @@ export function MemoryGame() {
                 <button
                   key={card.uid}
                   type="button"
-                  className={`memory-card memory-card--bonus ${bonusBouncing ? 'anim-bounce' : ''}`}
-                  aria-label={MEMORY_LABELS.bonusCard}
+                  className={[
+                    'memory-card',
+                    'memory-card--bonus',
+                    bonusRevealed ? 'is-flipped is-matched' : '',
+                    bonusBouncing ? 'anim-bounce' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  aria-label={
+                    bonusRevealed
+                      ? MEMORY_LABELS.bonusCard
+                      : MEMORY_LABELS.cardHidden
+                  }
+                  aria-pressed={bonusRevealed}
                   data-card-kind="bonus"
+                  data-flipped={bonusRevealed ? 'true' : 'false'}
+                  data-matched={bonusRevealed ? 'true' : 'false'}
                   onClick={() => handleCardTap(card)}
                   onAnimationEnd={() => setBonusBouncing(false)}
                 >
-                  <span className="memory-card__bonus-face">
-                    <img
-                      className="memory-card__bonus-img"
-                      src={getMascotImageUrl('dino-happy')}
-                      alt=""
-                    />
-                    <img
-                      className="memory-card__bonus-sparkle"
-                      src={getIconUrl('sparkles')}
-                      alt=""
-                    />
+                  <span className="memory-card__inner">
+                    <span
+                      className="memory-card__face memory-card__back"
+                      aria-hidden="true"
+                    >
+                      <img
+                        className="memory-card__egg"
+                        src={getIconUrl('egg')}
+                        alt=""
+                      />
+                    </span>
+                    <span
+                      className="memory-card__face memory-card__front memory-card__bonus-face"
+                      aria-hidden="true"
+                    >
+                      <img
+                        className="memory-card__bonus-img"
+                        src={getMascotImageUrl('dino-happy')}
+                        alt=""
+                      />
+                      <img
+                        className="memory-card__bonus-sparkle"
+                        src={getIconUrl('sparkles')}
+                        alt=""
+                      />
+                    </span>
                   </span>
                 </button>
               );

@@ -49,40 +49,56 @@ describe('gameLogic', () => {
     }
   });
 
-  it('generateMemoryBoard builds valid pairs and center bonus card for odd grids across 2x2..5x5', () => {
+  it('generateMemoryBoard builds valid pairs, shuffled bonus card on odd grids, and accurate dino pairing across 2x2..5x5', () => {
+    const bonusPositionsBySize = new Map<number, Set<number>>();
+
     for (const size of MEMORY_GRID_SIZES) {
       const totalCells = size * size;
       const expectedPairs = getMemoryPairCount(size);
       const isOdd = totalCells % 2 === 1;
+      const bonusPositions = new Set<number>();
 
-      for (let seed = 1; seed <= 20; seed += 1) {
+      for (let seed = 1; seed <= 25; seed += 1) {
         const board = generateMemoryBoard(size, DINOSAURS, createSeededRng(seed));
         expect(board).toHaveLength(totalCells);
 
         const uids = new Set(board.map((card) => card.uid));
         expect(uids.size).toBe(totalCells);
 
+        const bonusCards = board.filter((card) => card.kind === 'bonus');
         if (isOdd) {
-          const centerIndex = Math.floor(totalCells / 2);
-          expect(board[centerIndex].kind).toBe('bonus');
-          expect(board.filter((card) => card.kind === 'bonus')).toHaveLength(1);
+          expect(bonusCards).toHaveLength(1);
+          bonusPositions.add(board.findIndex((card) => card.kind === 'bonus'));
         } else {
-          expect(board.filter((card) => card.kind === 'bonus')).toHaveLength(0);
+          expect(bonusCards).toHaveLength(0);
         }
 
-        const counts = new Map<string, number>();
+        const pairMembers = new Map<string, string[]>();
         for (const card of board) {
           if (card.kind === 'dino') {
             expect(card.dino).toBeDefined();
-            counts.set(card.pairKey, (counts.get(card.pairKey) ?? 0) + 1);
+            expect(card.pairKey).toBe(card.dino!.id);
+            const list = pairMembers.get(card.pairKey) ?? [];
+            list.push(card.dino!.id);
+            pairMembers.set(card.pairKey, list);
           }
         }
 
-        expect(counts.size).toBe(expectedPairs);
-        for (const count of counts.values()) {
-          expect(count).toBe(2);
+        expect(pairMembers.size).toBe(expectedPairs);
+        for (const [key, members] of pairMembers.entries()) {
+          expect(members).toHaveLength(2);
+          expect(members[0]).toBe(key);
+          expect(members[1]).toBe(key);
         }
       }
+
+      if (isOdd) {
+        bonusPositionsBySize.set(size, bonusPositions);
+        expect(bonusPositions.size).toBeGreaterThan(1);
+      }
     }
+
+    expect(bonusPositionsBySize.has(3)).toBe(true);
+    expect(bonusPositionsBySize.has(5)).toBe(true);
   });
 });

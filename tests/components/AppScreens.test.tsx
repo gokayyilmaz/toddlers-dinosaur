@@ -200,23 +200,80 @@ describe('App screens & gameplay flows', () => {
       ).toBeInTheDocument();
     }
 
-    // Open 3x3 mode and verify bonus center card + 8 dino cards
-    await user.click(
-      screen.getByRole('button', { name: MEMORY_LABELS.sizeOption(3) }),
-    );
-    expect(screen.getByTestId('memory-game')).toHaveAttribute(
-      'data-grid-size',
-      '3',
-    );
-    const board3 = screen.getByTestId('memory-board');
-    expect(board3.querySelectorAll('button')).toHaveLength(9);
-    expect(board3.querySelectorAll('button[data-card-kind="bonus"]')).toHaveLength(1);
-    expect(board3.querySelectorAll('button[data-card-kind="dino"]')).toHaveLength(8);
+    // Verify every mode (2x2, 3x3, 4x4, 5x5) starts with ALL cards closed,
+    // exact card counts, and accurate image URLs matching each dinosaur pair.
+    const expectedModes = [
+      { size: 2 as const, total: 4, dinos: 4, bonus: 0 },
+      { size: 3 as const, total: 9, dinos: 8, bonus: 1 },
+      { size: 4 as const, total: 16, dinos: 16, bonus: 0 },
+      { size: 5 as const, total: 25, dinos: 24, bonus: 1 },
+    ];
 
-    // Switch back to size picker and play 2x2 to completion
-    await user.click(
-      screen.getByRole('button', { name: MEMORY_LABELS.changeSize }),
-    );
+    for (const mode of expectedModes) {
+      await user.click(
+        screen.getByRole('button', { name: MEMORY_LABELS.sizeOption(mode.size) }),
+      );
+      expect(screen.getByTestId('memory-game')).toHaveAttribute(
+        'data-grid-size',
+        String(mode.size),
+      );
+      const board = screen.getByTestId('memory-board');
+      const allCards = Array.from(board.querySelectorAll<HTMLButtonElement>('button'));
+      expect(allCards).toHaveLength(mode.total);
+      expect(board.querySelectorAll('button[data-card-kind="dino"]')).toHaveLength(
+        mode.dinos,
+      );
+      expect(board.querySelectorAll('button[data-card-kind="bonus"]')).toHaveLength(
+        mode.bonus,
+      );
+
+      // Every single card (including bonus on 3x3 & 5x5) MUST start closed
+      for (const card of allCards) {
+        expect(card).toHaveAttribute('data-flipped', 'false');
+        expect(card).toHaveAttribute('aria-pressed', 'false');
+        expect(card).not.toHaveClass('is-flipped');
+        expect(card.querySelector('img.memory-card__egg')).toHaveAttribute(
+          'src',
+          expect.stringContaining('assets/icons/egg.png'),
+        );
+      }
+
+      // Verify every dino card image matches its pairKey & appears exactly twice
+      const imgByPair = new Map<string, string[]>();
+      for (const card of Array.from(
+        board.querySelectorAll<HTMLButtonElement>('button[data-card-kind="dino"]'),
+      )) {
+        const pairKey = card.dataset.pairKey ?? '';
+        const imgSrc =
+          card.querySelector<HTMLImageElement>('img.memory-card__dino')?.getAttribute('src') ?? '';
+        expect(imgSrc).toContain(`assets/dinos/${pairKey}.webp`);
+        const list = imgByPair.get(pairKey) ?? [];
+        list.push(imgSrc);
+        imgByPair.set(pairKey, list);
+      }
+      expect(imgByPair.size).toBe(mode.dinos / 2);
+      for (const srcs of imgByPair.values()) {
+        expect(srcs).toHaveLength(2);
+        expect(srcs[0]).toBe(srcs[1]);
+      }
+
+      // In 3x3, verify bonus card starts closed and flips open cleanly when tapped
+      if (mode.size === 3) {
+        const bonusCard = board.querySelector<HTMLButtonElement>(
+          'button[data-card-kind="bonus"]',
+        )!;
+        expect(bonusCard).toHaveAttribute('data-flipped', 'false');
+        await user.click(bonusCard);
+        expect(bonusCard).toHaveAttribute('data-flipped', 'true');
+        expect(bonusCard).toHaveAttribute('data-matched', 'true');
+      }
+
+      await user.click(
+        screen.getByRole('button', { name: MEMORY_LABELS.changeSize }),
+      );
+    }
+
+    // Play 2x2 to completion (including same-card double-tap & mismatch flip-back)
     await user.click(
       screen.getByRole('button', { name: MEMORY_LABELS.sizeOption(2) }),
     );
@@ -237,8 +294,13 @@ describe('App screens & gameplay flows', () => {
     const groups = Array.from(byPair.values());
     expect(groups).toHaveLength(2);
 
-    // Flip mismatching cards first and confirm they flip back down
+    // Double-tapping the same card must NOT self-match
     await user.click(groups[0][0]);
+    await user.click(groups[0][0]);
+    expect(groups[0][0]).toHaveAttribute('data-flipped', 'true');
+    expect(groups[0][0]).toHaveAttribute('data-matched', 'false');
+
+    // Flip a mismatching card and confirm both flip back down
     await user.click(groups[1][0]);
     expect(groups[0][0]).toHaveAttribute('data-flipped', 'true');
     expect(groups[1][0]).toHaveAttribute('data-flipped', 'true');

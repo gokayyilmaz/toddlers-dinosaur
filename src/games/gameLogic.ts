@@ -116,16 +116,15 @@ export function generateMemoryBoard(
     },
   ]);
 
-  const shuffledPairs = shuffleArray(pairs, rng);
+  const board: MemoryCard[] = [...pairs];
 
   if (totalCells % 2 === 1) {
-    const centerIndex = Math.floor(totalCells / 2);
-    shuffledPairs.splice(centerIndex, 0, {
-      uid: 'bonus-center',
+    board.push({
+      uid: 'bonus-card',
       kind: 'bonus',
       pairKey: 'bonus',
     });
   }
 
-  return shuffledPairs;
+  return shuffleArray(board, rng);
 }
